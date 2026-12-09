@@ -19,6 +19,7 @@ export function loadConfig() {
   };
 }
 
-// Claude Code names project folders after their path with "/" and "." turned into "-", so the home
-// directory shows up as a prefix such as "-Users-name". Strip it to get a readable project name.
-export const HOME_SLUG_RE = new RegExp('^' + HOME.replace(/[\/.]/g, '-').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '-?');
+// Claude Code names project folders after their path with every character other than A-Z, a-z and
+// 0-9 turned into "-", so the home directory shows up as a prefix such as "-Users-name". Strip it to
+// get a readable project name. The slug holds only letters, digits and "-", so it is regex-safe.
+export const HOME_SLUG_RE = new RegExp('^' + HOME.replace(/[^a-zA-Z0-9]/g, '-') + '-?');
