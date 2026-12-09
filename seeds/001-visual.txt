@@ -1,0 +1,46 @@
+# 3D, shaders, particles
+https://github.com/mrdoob/three.js
+https://github.com/pmndrs/react-three-fiber
+https://github.com/pmndrs/drei
+https://github.com/pmndrs/postprocessing
+https://github.com/vasturiano/three-globe
+https://github.com/vasturiano/globe.gl
+https://github.com/oframe/ogl
+https://github.com/BabylonJS/Babylon.js
+https://github.com/google/model-viewer
+https://github.com/KhronosGroup/glTF-Sample-Assets
+https://github.com/tsparticles/tsparticles
+https://github.com/patriciogonzalezvivo/lygia
+https://github.com/patriciogonzalezvivo/thebookofshaders
+https://github.com/patriciogonzalezvivo/glslViewer
+https://github.com/mattdesl/canvas-sketch
+https://github.com/mkkellogg/GaussianSplats3D
+https://github.com/antimatter15/splat
+https://github.com/graphdeco-inria/gaussian-splatting
+https://github.com/nerfstudio-project/nerfstudio
+https://github.com/NVlabs/instant-ngp
+https://github.com/processing/p5.js
+https://github.com/pixijs/pixijs
+https://github.com/liabru/matter-js
+# animation and motion
+https://github.com/greensock/GSAP
+https://github.com/airbnb/lottie-web
+https://github.com/motiondivision/motion
+https://github.com/theatre-js/theatre
+https://github.com/remotion-dev/remotion
+https://github.com/motion-canvas/motion-canvas
+https://github.com/3b1b/manim
+https://github.com/ManimCommunity/manim
+https://github.com/rive-app/rive-wasm
+# ASCII and terminal graphics
+https://github.com/ertdfgcvb/play.core
+https://github.com/hpjansson/chafa
+https://github.com/TheZoraiz/ascii-image-converter
+https://github.com/cacalabs/libcaca
+https://github.com/cmatsuoka/figlet
+https://github.com/asciinema/asciinema
+https://github.com/charmbracelet/vhs
+https://github.com/charmbracelet/bubbletea
+https://github.com/Textualize/textual
+https://github.com/Textualize/rich
+https://github.com/sindresorhus/cli-spinners

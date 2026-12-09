@@ -1,0 +1,32 @@
+# prompting, evals, cost and speed of using LLMs
+https://github.com/anthropics/anthropic-cookbook
+https://github.com/anthropics/prompt-eng-interactive-tutorial
+https://github.com/anthropics/courses
+https://github.com/openai/openai-cookbook
+https://github.com/dair-ai/Prompt-Engineering-Guide
+https://github.com/NirDiamant/Prompt_Engineering
+https://github.com/Hannibal046/Awesome-LLM
+https://github.com/microsoft/LLMLingua
+https://github.com/zilliztech/GPTCache
+https://github.com/LMCache/LMCache
+https://github.com/promptfoo/promptfoo
+https://github.com/langfuse/langfuse
+https://github.com/ShishirPatil/gorilla
+# system design and how real apps are built
+https://github.com/donnemartin/system-design-primer
+https://github.com/karanpratapsingh/system-design
+https://github.com/ByteByteGoHq/system-design-101
+https://github.com/binhnguyennus/awesome-scalability
+https://github.com/codecrafters-io/build-your-own-x
+https://github.com/supabase/supabase
+https://github.com/calcom/cal.com
+https://github.com/langgenius/dify
+https://github.com/n8n-io/n8n
+https://github.com/open-webui/open-webui
+https://github.com/comfyanonymous/ComfyUI
+https://github.com/tldraw/tldraw
+https://github.com/excalidraw/excalidraw
+https://github.com/shadcn-ui/ui
+https://github.com/t3-oss/create-t3-app
+https://github.com/immich-app/immich
+https://github.com/PostHog/posthog

@@ -1,0 +1,56 @@
+# build an LLM from scratch, and learn how they work
+https://github.com/karpathy/nanoGPT
+https://github.com/karpathy/build-nanogpt
+https://github.com/karpathy/llm.c
+https://github.com/karpathy/minGPT
+https://github.com/karpathy/micrograd
+https://github.com/karpathy/nn-zero-to-hero
+https://github.com/rasbt/LLMs-from-scratch
+https://github.com/mlabonne/llm-course
+https://github.com/tinygrad/tinygrad
+https://github.com/Lightning-AI/litgpt
+# run and serve models fast
+https://github.com/ggml-org/llama.cpp
+https://github.com/ggml-org/whisper.cpp
+https://github.com/vllm-project/vllm
+https://github.com/sgl-project/sglang
+https://github.com/ollama/ollama
+https://github.com/mlc-ai/mlc-llm
+https://github.com/ml-explore/mlx
+https://github.com/ml-explore/mlx-examples
+https://github.com/Dao-AILab/flash-attention
+# fine-tune
+https://github.com/huggingface/transformers
+https://github.com/huggingface/peft
+https://github.com/huggingface/trl
+https://github.com/unslothai/unsloth
+https://github.com/axolotl-ai-cloud/axolotl
+https://github.com/hiyouga/LLaMA-Factory
+https://github.com/pytorch/torchtune
+https://github.com/EleutherAI/lm-evaluation-harness
+# agents, memory, tools
+https://github.com/modelcontextprotocol/servers
+https://github.com/modelcontextprotocol/typescript-sdk
+https://github.com/modelcontextprotocol/python-sdk
+https://github.com/langchain-ai/langgraph
+https://github.com/run-llama/llama_index
+https://github.com/stanfordnlp/dspy
+https://github.com/pydantic/pydantic-ai
+https://github.com/microsoft/autogen
+https://github.com/crewAIInc/crewAI
+https://github.com/mem0ai/mem0
+https://github.com/letta-ai/letta
+https://github.com/Aider-AI/aider
+https://github.com/openai/codex
+https://github.com/anthropics/claude-code
+https://github.com/vercel/ai
+# retrieval and vector data
+https://github.com/chroma-core/chroma
+https://github.com/qdrant/qdrant
+https://github.com/pgvector/pgvector
+https://github.com/microsoft/graphrag
+# structured output and routing
+https://github.com/dottxt-ai/outlines
+https://github.com/guidance-ai/guidance
+https://github.com/567-labs/instructor
+https://github.com/BerriAI/litellm
