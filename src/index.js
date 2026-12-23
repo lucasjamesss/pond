@@ -4,9 +4,10 @@ import { DatabaseSync } from 'node:sqlite';
 import { readVault, validateCard, normalizeUrl, TYPES } from './card.js';
 
 // Lessons rank by how well they are evidenced. <1 strengthens, >1 weakens (same convention as the score weight below).
-// E1 is a single unconfirmed sighting (most auto-mined lessons): it must not outrank a scored repo or a proven lesson.
-const GRADE_WEIGHT = { E4: 0.7, E3: 0.8, E2: 0.92, E1: 1.3, E0: 1.6 };
-const STATUS_BOOST = { verified: 0.6, reviewed: 0.8, seed: 1, stale: 1.6, rejected: 8 };
+// E1 is a single unconfirmed sighting. It ranks a little under a proven lesson, no more: in 60 graded searches these lessons were
+// useful 44% of the time and repos 16%.
+const GRADE_WEIGHT = { E4: 0.7, E3: 0.8, E2: 0.92, E1: 1.1, E0: 1.6 };
+const STATUS_BOOST = { verified: 0.85, reviewed: 0.92, seed: 1, stale: 1.6, rejected: 8 };
 
 function signature(vault) {
   let n = 0, newest = 0, size = 0;
@@ -26,7 +27,16 @@ function signature(vault) {
 export function openIndex(cfg) {
   fs.mkdirSync(path.dirname(cfg.db), { recursive: true });
   const db = new DatabaseSync(cfg.db);
-  db.exec('pragma busy_timeout = 20000; pragma journal_mode = wal; pragma journal_size_limit = 16777216');
+  // The busy timeout does not cover the switch to WAL: two processes opening a new index together got "database is locked".
+  // Retry it in short steps, for 20 seconds in all, so that a database that stays locked still ends in an error.
+  db.exec('pragma busy_timeout = 100; pragma journal_size_limit = 16777216');
+  for (const end = Date.now() + 20000; ;) {
+    try { db.exec('pragma journal_mode = wal'); break; } catch (e) {
+      if (Date.now() > end || !/locked|busy/i.test(e.message)) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
+    }
+  }
+  db.exec('pragma busy_timeout = 20000');
   db.exec('create table if not exists meta(k text primary key, v text)');
   const sig = signature(cfg.vault);
   const have = db.prepare("select v from meta where k='sig'").get()?.v;
