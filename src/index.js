@@ -27,7 +27,14 @@ function signature(vault) {
 export function openIndex(cfg) {
   fs.mkdirSync(path.dirname(cfg.db), { recursive: true });
   const db = new DatabaseSync(cfg.db);
-  db.exec('pragma busy_timeout = 20000; pragma journal_mode = wal; pragma journal_size_limit = 16777216');
+  db.exec('pragma busy_timeout = 20000; pragma journal_size_limit = 16777216');
+  // The busy timeout does not cover the switch to WAL: two processes opening a new index together got "database is locked".
+  for (let tries = 0; ; tries++) {
+    try { db.exec('pragma journal_mode = wal'); break; } catch (e) {
+      if (tries > 200 || !/locked|busy/i.test(e.message)) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
+    }
+  }
   db.exec('create table if not exists meta(k text primary key, v text)');
   const sig = signature(cfg.vault);
   const have = db.prepare("select v from meta where k='sig'").get()?.v;
