@@ -38,6 +38,14 @@ test('search holds slots for matching building blocks and ranks a proven lesson 
   assert.ok(search(db, 'globe shader', { type: 'learning', limit: 20 }).every((h) => h.type === 'learning'));
 });
 
+test('an unconfirmed lesson that fits the request beats a verified card that only touches it', () => {
+  const cfg = { vault: path.join(home, 'vault-weights'), db: path.join(home, 'w.sqlite') };
+  writeCard(cfg.vault, lesson('fits', 'Queue retries need jitter', 'Without jitter all queue retries land at once.'));
+  writeCard(cfg.vault, { meta: { ...lesson('touches', 'Queue names are case sensitive', 'A queue lookup fails on the wrong case.', 'E3').meta, status: 'verified' }, body: '## Lesson\nCheck the case.' });
+  for (let i = 0; i < 8; i++) writeCard(cfg.vault, lesson(`other-${i}`, `Unrelated note ${i} about colour`, `Nothing to see in note ${i}.`));
+  assert.equal(search(openIndex(cfg), 'queue retries')[0].id, 'fits');
+});
+
 test('owed asks for an outcome only after a while, at most twice, and stops once reported', () => {
   noteFetch('card-a'); noteFetch('card-b');
   assert.deepEqual(owed(3), [], 'too soon to ask');

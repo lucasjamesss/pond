@@ -4,9 +4,10 @@ import { DatabaseSync } from 'node:sqlite';
 import { readVault, validateCard, normalizeUrl, TYPES } from './card.js';
 
 // Lessons rank by how well they are evidenced. <1 strengthens, >1 weakens (same convention as the score weight below).
-// E1 is a single unconfirmed sighting (most auto-mined lessons): it must not outrank a scored repo or a proven lesson.
-const GRADE_WEIGHT = { E4: 0.7, E3: 0.8, E2: 0.92, E1: 1.3, E0: 1.6 };
-const STATUS_BOOST = { verified: 0.6, reviewed: 0.8, seed: 1, stale: 1.6, rejected: 8 };
+// E1 is a single unconfirmed sighting. It ranks a little under a proven lesson, no more: in 60 graded searches these lessons were
+// useful 45% of the time and repos 17%.
+const GRADE_WEIGHT = { E4: 0.7, E3: 0.8, E2: 0.92, E1: 1.1, E0: 1.6 };
+const STATUS_BOOST = { verified: 0.85, reviewed: 0.92, seed: 1, stale: 1.6, rejected: 8 };
 
 function signature(vault) {
   let n = 0, newest = 0, size = 0;
