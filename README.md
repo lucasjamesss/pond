@@ -1,4 +1,4 @@
-# Pond
+<h1><img src=".github/banner.png" width="100%" alt="Pond: building blocks an agent checks before it codes"></h1>
 
 A local, verified bank of building blocks for coding agents: open-source repos, techniques, assets, system designs and lessons learned. Claude Code, Codex or any MCP client searches Pond before it builds something from scratch, and saves what it finds back.
 
@@ -96,3 +96,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the card schema, index, cap
 ## Licence
 
 MIT. Card content in your vault keeps the licence of its source; Pond records it on every card.
+
+---
+
+Made by [Lucas James](https://github.com/lucasjamesss), co-founder of [autyr](https://autyr.com).
